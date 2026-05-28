@@ -47,7 +47,7 @@ Tailored for operations and supply chain managers to perform root-cause breakdow
 ## 🛠️ Detailed Pipeline Component Breakdown
 
 ### 💻 Phase 1: Exploratory Data Analysis & Star Schema Engineering
-Documented comprehensively inside `01_eda_&_cleaning.ipynb`, the ingestion step performs structural normalization to prepare the transactional tables for warehouse loading:
+Documented comprehensively inside the `notebooks/` directory, the ingestion step performs structural normalization to prepare the transactional tables for warehouse loading:
 * **Text Normalization:** Review title fields and empty descriptive text records are systematically handled by populating empty rows with generic placeholder strings (`'No Review Title'`, `'No Review Message'`) to preserve row integrity.
 * **Spatial Optimization:** The raw geolocation database is compressed and deduplicated. It groups records by zip code prefixes and calculates the `mean` geographic coordinates for latitude and longitude, eliminating visual redundancies while preserving regional location lookups.
 * **Logistics Formatting:** Five distinct data columns recording timestamps are programmatically transformed into true datetime datatypes to enable deep timeline tracking.
@@ -55,7 +55,7 @@ Documented comprehensively inside `01_eda_&_cleaning.ipynb`, the ingestion step 
 * **Granularity Control:** Financial transaction values and installment variables are grouped and aggregated by order identifiers prior to joining, eliminating data-bloat and row-duplication issues in the main fact table.
 
 ### 📈 Phase 2: Predictive Time-Series Analytics
-The machine learning pipeline inside `02_predictive_modeling.ipynb` extracts historical trends to forecast future sales demand:
+The machine learning pipeline extracts historical trends to forecast future sales demand:
 * **Temporal Grouping:** Financial records are resampled to weekly granularities (`'W'`), and trailing incomplete observations are removed to prevent skewing future forecasts.
 * **Algorithm Deployment:** A Meta **Prophet** time-series forecasting model is configured and initialized, leveraging explicit yearly and weekly seasonality parameters.
 * **Confidence Tuning:** The model applies a strict **95% interval width (`interval_width=0.95`)** to generate robust boundary regions (`yhat_lower`, `yhat_upper`) for risk management.
@@ -72,13 +72,19 @@ The deployment workflow inside `src/postgres_upload.py` implements an enterprise
 ## 📂 Project Repository Structure
 
 ```text
-├── 01_eda_&_cleaning.ipynb       # Notebook for data ingestion, cleaning, and star-schema compilation
-├── 02_predictive_modeling.ipynb  # Machine learning notebook for Meta Prophet time-series forecasting
-├── olist_performance_suite.pbix  # Final Power BI file featuring live cloud data connections and interactive UIs
-├── sql/                          # Dedicated storage folder for schema definitions and raw SQL scripts
-└── src/
-    ├── __init__.py               # Core package directory initialization file
-    └── postgres_upload.py        # Automated cloud migration batch script connecting to Supabase PostgreSQL
+├── dashboard/
+│   └── Olist_ECommerce_Performance_Dashboard.pbix  # Final Power BI file featuring live cloud data connections
+├── data/                         # Local storage for raw and processed datasets (Git-ignored)
+├── image/                        # Directory for project assets and dashboard screenshots
+├── notebooks/
+│   ├── 01_eda_&_cleaning.ipynb   # Notebook for data ingestion, cleaning, and star-schema compilation
+│   └── 02_predictive_modeling.ipynb # Machine learning notebook for Meta Prophet forecasting
+├── src/
+│   ├── __init__.py               # Core package directory initialization file
+│   └── postgres_upload.py        # Automated cloud migration batch script connecting to Supabase
+├── .env                          # Secure environment variables (Git-ignored)
+├── .gitignore                    # File exclusion configurations
+└── README.md                     # Project documentation
 ```
 
 ---
@@ -95,11 +101,11 @@ DATABASE_URL=postgresql://postgres:[YOUR_PASSWORD]@aws-0-us-east-1.pooler.supaba
 ### 2. Run the Data & Forecasting Pipelines
 * Execute the preprocessing steps to clean the raw files and generate the processed star-schema tables:
 ```bash
-jupyter notebook 01_eda_&_cleaning.ipynb
+jupyter notebook notebooks/01_eda_&_cleaning.ipynb
 ```
 * Execute the machine learning model to generate the 12-week predictive analytics data:
 ```bash
-jupyter notebook 02_predictive_modeling.ipynb
+jupyter notebook notebooks/02_predictive_modeling.ipynb
 ```
 
 ### 3. Trigger Cloud Migration Uploads
@@ -109,6 +115,5 @@ python src/postgres_upload.py
 ```
 
 ### 4. Connect to Dashboard Presentation
-* Open `Olist_ECommerce_Performance_Dashboard.pbix` using Power BI Desktop.
+* Open `Olist_ECommerce_Performance_Dashboard.pbix` from the `dashboard/` folder using Power BI Desktop.
 * Select **Data Source Settings**, click **Change Source**, input your active cloud Supabase credentials, and select **Refresh** to populate the interactive visuals with live data.
-```
