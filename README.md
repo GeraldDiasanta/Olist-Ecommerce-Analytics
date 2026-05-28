@@ -26,6 +26,15 @@ A production-grade data engineering, predictive modeling, and business intellige
 
 ---
 
+## 🛠️ Technology Stack
+* **Data Ingestion & Cleaning:** Python (Pandas, NumPy), Jupyter Notebooks, PyCharm.
+* **Predictive Modeling:** Python (Meta Prophet). Trains a machine learning time-series engine to forecast 12 weeks of sales trajectories before the data ever hits the dashboard.
+* **Database Architecture & Cloud Storage:** Supabase Cloud Database (PostgreSQL). Implements an optimized relational Star Schema container hosting data fields structured with strict primary/foreign keys and time-zone compliant (`timestamptz`) datatypes.
+* **Data Pipeline & Integration:** Python (`postgres_upload.py` utilizing SQLAlchemy, Psycopg2, and `python-dotenv`). Dynamically secures cloud database variables locally while orchestrating a pipeline to stream hundreds of thousands of rows smoothly via chunked batch logic (`chunksize=10000`).
+* **Visualization:** Power BI (Direct Query, DAX, Custom Aggregations). Connects to live cloud environments to present an interactive executive suite analyzing enterprise KPIs.
+
+---
+
 ## 📊 Business Intelligence & Dashboard Insights
 
 The final presentation layout utilizes an interactive user interface split across two primary operational views:
@@ -117,3 +126,4 @@ python src/postgres_upload.py
 ### 4. Connect to Dashboard Presentation
 * Open `Olist_ECommerce_Performance_Dashboard.pbix` from the `dashboard/` folder using Power BI Desktop.
 * Select **Data Source Settings**, click **Change Source**, input your active cloud Supabase credentials, and select **Refresh** to populate the interactive visuals with live data.
+```
